@@ -1,0 +1,49 @@
+
+name: Build ENCYCLOPEDIA APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Creer le projet Flutter
+        run: |
+          flutter create --platforms=android --org com.encyclopedia encyclopedia_temp
+          cp -r encyclopedia_temp/. .
+          rm -rf encyclopedia_temp
+
+      - name: Installer les dependances
+        run: flutter pub get
+
+      - name: Compiler APK
+        run: flutter build apk --release
+
+      - name: Publier APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ENCYCLOPEDIA-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
