@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,8 +14,9 @@ class EncyclopediaApp extends StatelessWidget {
       title: 'ENCYCLOPÉDIA',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF3949AB),
-        scaffoldBackgroundColor: const Color(0xFFF5F6FC),
+        colorSchemeSeed: const Color(0xFF4935A5),
+        scaffoldBackgroundColor: const Color(0xFFF6F5FC),
+        fontFamily: 'Roboto',
       ),
       home: const HomePage(),
     );
@@ -34,301 +34,307 @@ class _HomePageState extends State<HomePage> {
   final TextEditingController searchController =
       TextEditingController();
 
-  String recherche = '';
+  String search = '';
 
   final List<Map<String, dynamic>> categories = [
-    {'nom': 'Sciences', 'icone': Icons.science, 'couleur': Colors.blue},
-    {'nom': 'Histoire', 'icone': Icons.account_balance, 'couleur': Colors.brown},
-    {'nom': 'Géographie', 'icone': Icons.public, 'couleur': Colors.green},
-    {'nom': 'Technologie', 'icone': Icons.computer, 'couleur': Colors.indigo},
-    {'nom': 'Nature', 'icone': Icons.eco, 'couleur': Colors.teal},
-    {'nom': 'Culture', 'icone': Icons.palette, 'couleur': Colors.deepOrange},
-    {'nom': 'Médecine', 'icone': Icons.medical_services, 'couleur': Colors.red},
-    {'nom': 'Astronomie', 'icone': Icons.rocket_launch, 'couleur': Colors.purple},
-  ];
-
-  final List<Map<String, String>> articles = [
-    {
-      'titre': 'Les mystères de l’Univers',
-      'description': 'Découvrez les planètes, les étoiles et les galaxies.',
-      'categorie': 'Astronomie',
-      'emoji': '🌌',
-    },
-    {
-      'titre': 'Le corps humain',
-      'description': 'Explorez les secrets du fonctionnement humain.',
-      'categorie': 'Sciences',
-      'emoji': '🧬',
-    },
-    {
-      'titre': 'Les civilisations anciennes',
-      'description': 'Voyagez à travers les grandes civilisations.',
-      'categorie': 'Histoire',
-      'emoji': '🏛️',
-    },
-    {
-      'titre': 'Les merveilles de la nature',
-      'description': 'Découvrez les animaux et les écosystèmes.',
-      'categorie': 'Nature',
-      'emoji': '🌳',
-    },
+    {'name': 'Sciences', 'icon': Icons.science,
+      'color': Color(0xFF4169E1)},
+    {'name': 'Histoire', 'icon': Icons.account_balance,
+      'color': Color(0xFFB77935)},
+    {'name': 'Géographie', 'icon': Icons.public,
+      'color': Color(0xFF159B83)},
+    {'name': 'Technologie', 'icon': Icons.memory,
+      'color': Color(0xFF7955C7)},
+    {'name': 'Nature', 'icon': Icons.park,
+      'color': Color(0xFF399B54)},
+    {'name': 'Espace', 'icon': Icons.rocket_launch,
+      'color': Color(0xFF344B91)},
+    {'name': 'Santé', 'icon': Icons.health_and_safety,
+      'color': Color(0xFFE15B73)},
+    {'name': 'Arts et culture', 'icon': Icons.palette,
+      'color': Color(0xFFDA8B36)},
   ];
 
   @override
   Widget build(BuildContext context) {
-    final resultats = articles.where((article) {
-      return article['titre']!.toLowerCase().contains(
-            recherche.toLowerCase(),
-          ) ||
-          article['categorie']!.toLowerCase().contains(
-            recherche.toLowerCase(),
-          );
+    final filteredCategories = categories.where((item) {
+      return item['name']
+          .toString()
+          .toLowerCase()
+          .contains(search.toLowerCase());
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF283593),
-        foregroundColor: Colors.white,
-        title: const Row(
-          children: [
-            Icon(Icons.menu_book, size: 30),
-            SizedBox(width: 10),
-            Text(
-              'ENCYCLOPÉDIA',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_none),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFF283593),
-                    Color(0xFF7986CB),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.indigo.withOpacity(0.25),
-                    blurRadius: 15,
-                    offset: const Offset(0, 7),
-                  ),
-                ],
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'LE SAVOIR À PORTÉE DE MAIN',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                      letterSpacing: 1.5,
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  Text(
-                    'Explorez le monde\nsans limites ! 🌍',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  Text(
-                    'Une encyclopédie universelle pour apprendre, comprendre et découvrir.',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 25),
-
-            const Text(
-              'Que souhaitez-vous découvrir ?',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            TextField(
-              controller: searchController,
-              onChanged: (value) {
-                setState(() {
-                  recherche = value;
-                });
-              },
-              decoration: InputDecoration(
-                hintText: 'Rechercher un sujet...',
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 25),
-
-            const Text(
-              'Explorer les catégories',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: categories.length,
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 1.55,
-              ),
-              itemBuilder: (context, index) {
-                final categorie = categories[index];
-
-                return InkWell(
-                  borderRadius: BorderRadius.circular(18),
-                  onTap: () {
-                    setState(() {
-                      recherche = categorie['nom'];
-                      searchController.text = recherche;
-                    });
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(11),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [
+                                Color(0xFF7255D9),
+                                Color(0xFF352477),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: const Icon(
+                            Icons.menu_book,
+                            color: Colors.white,
+                            size: 30,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'ENCYCLOPÉDIA',
+                                style: TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 1,
+                                  color: Color(0xFF33246E),
+                                ),
+                              ),
+                              Text(
+                                'Le savoir à portée de main',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.language,
+                          color: Color(0xFF4935A5),
+                          size: 28,
                         ),
                       ],
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          categorie['icone'],
-                          color: categorie['couleur'],
-                          size: 35,
-                          shadows: const [
-                            Shadow(
-                              blurRadius: 8,
-                              color: Colors.black26,
-                              offset: Offset(2, 3),
+
+                    const SizedBox(height: 28),
+
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(22),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            Color(0xFF4935A5),
+                            Color(0xFF8164DC),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'EXPLOREZ LE MONDE',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                              letterSpacing: 2,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          const Text(
+                            'La connaissance\nn’a pas de limites !',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 27,
+                              height: 1.3,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          const Text(
+                            'Découvrez les merveilles de notre univers.',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.auto_awesome,
+                                color: Colors.amber,
+                              ),
+                              const SizedBox(width: 8),
+                              const Text(
+                                'Apprendre • Découvrir • Comprendre',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 25),
+
+                    const Text(
+                      'Que souhaitez-vous découvrir ?',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF29243E),
+                      ),
+                    ),
+
+                    const SizedBox(height: 14),
+
+                    TextField(
+                      controller: searchController,
+                      onChanged: (value) {
+                        setState(() {
+                          search = value;
+                        });
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Rechercher un sujet...',
+                        prefixIcon: const Icon(Icons.search),
+                        filled: true,
+                        fillColor: Colors.white,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 27),
+
+                    const Text(
+                      'Explorer les catégories',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF29243E),
+                      ),
+                    ),
+
+                    const SizedBox(height: 15),
+                  ],
+                ),
+              ),
+            ),
+
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverGrid(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final item = filteredCategories[index];
+                    final Color color = item['color'];
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '${item['name']} : rubrique en préparation.',
+                            ),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          categorie['nom'],
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                          ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: color.withOpacity(0.12),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                item['icon'],
+                                size: 34,
+                                color: color,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              item['name'],
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF332D49),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            const Text(
+                              'Découvrir',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-
-            const SizedBox(height: 28),
-
-            const Text(
-              'À découvrir',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  },
+                  childCount: filteredCategories.length,
+                ),
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                  childAspectRatio: 1.12,
+                ),
               ),
             ),
 
-            const SizedBox(height: 15),
-
-            if (resultats.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(20),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.all(24),
                 child: Center(
-                  child: Text('Aucun article trouvé.'),
-                ),
-              ),
-
-            ...resultats.map((article) {
-              return Card(
-                color: Colors.white,
-                margin: const EdgeInsets.only(bottom: 12),
-                elevation: 2,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(12),
-                  leading: Text(
-                    article['emoji']!,
-                    style: const TextStyle(fontSize: 38),
-                  ),
-                  title: Text(
-                    article['titre']!,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+                  child: Text(
+                    'ENCYCLOPÉDIA © 2026',
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 12,
                     ),
                   ),
-                  subtitle: Padding(
-                    padding: const EdgeInsets.only(top: 5),
-                    child: Text(article['description']!),
-                  ),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 17),
-                ),
-              );
-            }),
-
-            const SizedBox(height: 25),
-
-            const Center(
-              child: Text(
-                'ENCYCLOPÉDIA © 2026',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
